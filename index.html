@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>디자이너 수사관</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="crt-noise" aria-hidden="true"></div>
+    <div class="crt-tear" aria-hidden="true"></div>
+    <div class="crt-roll" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar panel">
+        <h1>디자이너 수사관</h1>
+        <div class="topbar-actions">
+          <button id="admin-btn" class="admin-button">관리자 모드</button>
+          <span id="phase-pill" hidden>생성 단계</span>
+        </div>
+      </header>
+
+      <main class="layout" id="main-layout">
+        <section class="panel character-panel">
+          <div class="panel-heading">
+            <h2>배치하기</h2>
+            <span id="persona-tag" class="status-pill">미생성</span>
+          </div>
+          <div id="character-sheet"></div>
+        </section>
+
+        <section class="panel encounter-panel">
+          <div class="panel-heading">
+            <h2 id="stage-title">굴리기</h2>
+            <span id="encounter-count" class="status-pill">준비 중</span>
+          </div>
+          <div class="encounter-actions">
+            <button id="start-btn" class="primary-button">15개 주사위 굴리기</button>
+            <button id="auto-assign-btn" class="ghost-button" disabled>자동 균형 배정</button>
+            <button id="roll-btn" class="primary-button" disabled>플레이 시작</button>
+            <button id="next-btn" class="ghost-button" disabled>다음 인카운터</button>
+            <button id="restart-btn" class="ghost-button" disabled>다시 시작</button>
+          </div>
+          <div id="encounter-card" class="encounter-card empty-state">
+            주사위를 굴려 각 능력치 칸에 3개씩 배치하세요.
+          </div>
+        </section>
+
+        <section class="panel canvas-panel is-hidden" id="canvas-panel">
+          <div class="panel-heading">
+            <h2>생성된 포스터</h2>
+            <button id="export-btn" class="ghost-button" disabled>포스터 내보내기</button>
+          </div>
+          <canvas id="poster-canvas" width="720" height="960"></canvas>
+        </section>
+      </main>
+      <ul id="log-list" hidden aria-hidden="true">
+        <li>첫 번째 판정을 기다리는 중입니다.</li>
+      </ul>
+    </div>
+
+    <div id="d20-modal" class="roll-modal is-hidden" aria-hidden="true">
+      <div class="roll-modal-backdrop"></div>
+      <div class="roll-modal-panel panel" role="dialog" aria-modal="true" aria-labelledby="d20-modal-title">
+        <p class="roll-modal-kicker">판정 연산</p>
+        <h3 id="d20-modal-title" class="roll-modal-title">0-5 주사위 4개 합산</h3>
+        <div id="d20-modal-dice" class="roll-modal-dice"></div>
+        <p id="d20-modal-result" class="roll-modal-result">연산 중...</p>
+      </div>
+    </div>
+
+    <script src="assets-manifest.js"></script>
+    <script src="scenarios.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
